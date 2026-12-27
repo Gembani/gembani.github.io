@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicons/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicons/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicons/android-icon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicons/apple-icon-180x180.png">
+  
+  <link rel="alternate" hreflang="fr" href="https://www.gembani.com/fr/blog/factory-en-une-page.html">
+  
+  <link rel="alternate" hreflang="en" href="https://www.gembani.com/en/blog/factory-in-one-page.html">
+  
+  
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Factory in one page: how I let coding agents work without giving them the last word | Nick Stock</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Factory in one page: how I let coding agents work without giving them the last word" />
+<meta name="author" content="Nick Stock" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Factory is how I work with AI coding agents: each change follows a workflow declared in the repository, every step is checked, and nothing is merged without my yes. Here is the idea, on one page." />
+<meta name="twitter:description" property="og:description" content="Factory is how I work with AI coding agents: each change follows a workflow declared in the repository, every step is checked, and nothing is merged without my yes. Here is the idea, on one page." />
+<link rel="canonical" href="https://www.gembani.com/en/blog/factory-in-one-page.html" />
+<meta property="og:url" content="https://www.gembani.com/en/blog/factory-in-one-page.html" />
+<meta property="og:site_name" content="Nick Stock" />
+<meta property="og:image" content="https://www.gembani.com/assets/media/conference-4-erreurs-startups/conference-thumbnail.jpg" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-27T09:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-27T09:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://www.gembani.com/assets/media/conference-4-erreurs-startups/conference-thumbnail.jpg" />
+<meta name="twitter:title" content="Factory in one page: how I let coding agents work without giving them the last word" />
+<meta name="twitter:site" content="@nicholasjstock" />
+<meta name="twitter:creator" content="@Nick Stock" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Nick Stock"},"dateModified":"2026-12-27T09:00:00+00:00","datePublished":"2026-12-27T09:00:00+00:00","description":"Factory is how I work with AI coding agents: each change follows a workflow declared in the repository, every step is checked, and nothing is merged without my yes. Here is the idea, on one page.","headline":"Factory in one page: how I let coding agents work without giving them the last word","image":"https://www.gembani.com/assets/media/conference-4-erreurs-startups/conference-thumbnail.jpg","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.gembani.com/en/blog/factory-in-one-page.html"},"url":"https://www.gembani.com/en/blog/factory-in-one-page.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link rel="stylesheet" href="/assets/css/site.css">
+  
+
+<!-- Suppress the HTTP Referer too, including same-origin counting endpoints. -->
+<meta name="referrer" content="no-referrer">
+<script>
+  function gembaniGoatcounterLoaded() {
+    // Published HTML may be previewed elsewhere: count only the production host.
+    var productionHost = new URL("https://www.gembani.com").hostname.replace(/^www\./, '');
+    if (location.hostname.replace(/^www\./, '') !== productionHost) return;
+
+    // count.js sends location.search separately from path. Remove it as well
+    // as referrals so campaign/contact identifiers never enter GoatCounter.
+    var getData = window.goatcounter.get_data;
+    window.goatcounter.get_data = function (vars) {
+      var data = getData(vars);
+      delete data.q;
+      return data;
+    };
+    function countVisiblePage() {
+      if (document.visibilityState && document.visibilityState !== 'visible') return;
+      document.removeEventListener('visibilitychange', countVisiblePage);
+      window.goatcounter.count();
+    }
+    document.addEventListener('visibilitychange', countVisiblePage);
+    countVisiblePage();
+  }
+</script>
+<script data-goatcounter="https://gembani.goatcounter.com/count"
+        data-goatcounter-settings="{&quot;no_onload&quot;:true,&quot;no_events&quot;:true,&quot;referrer&quot;:&quot;&quot;,&quot;path&quot;:&quot;/en/blog/factory-in-one-page.html&quot;}"
+        onload="gembaniGoatcounterLoaded()" referrerpolicy="no-referrer"
+        async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous"
+        integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+
+
+</head>
+<body class="site">
+    <a class="oh-skip" href="#content">Skip to content</a>
+<header class="oh-header">
+  <div class="oh-container oh-header-inner">
+    <a class="oh-brand" href="/en/">Nick Stock<span>CTO &amp; technical leadership · Paris</span></a>
+    <nav class="oh-nav" aria-label="Main">
+      <a class="oh-nav-section" href="/en/#work">Working together</a>
+      <a class="oh-nav-section" href="/fr/videos/" lang="fr">Talks</a>
+      <a class="oh-nav-section" href="/en/blog/">Blog</a>
+      <a class="oh-lang" href="/fr/blog/factory-en-une-page.html" lang="fr" hreflang="fr">Français</a>
+      <a class="oh-button oh-button-small" href="https://calendly.com/nick-stock/office-hour">Book an office hour <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="content" tabindex="-1">
+  <article class="oh-container oh-article oh-post">
+    <p class="oh-eyebrow"><a href="/en/blog/">Blog</a> · <time datetime="2026-12-27T09:00:00+00:00">27 December 2026</time></p>
+    <h1>Factory in one page: how I let coding agents work without giving them the last word</h1>
+    <div class="oh-post-body">
+      <p>For some time now, part of my code has been written by AI agents. Not freewheeling: through a system I built for the purpose and call Factory. This article explains, in plain terms, what it is and what it is not. It is written for founders and CTOs who wonder what code produced with agents looks like in practice, without losing control of it.</p>
+
+<h2 id="what-factory-is">What Factory is</h2>
+
+<p>Factory is my way of taking a code change from the request to the merge. A coding agent (Claude Code, for instance) does the work. Around it, a workflow declared in the repository decides what happens next: make, test, propose, ask, merge. Each step is checked before the next one starts, and nothing is merged without my yes.</p>
+
+<p>It is not a product to buy or an account to create. It is my own working setup, and I publish it because it is the most honest proof of what I recommend to teams: written rules, automatic checks, a human who decides.</p>
+
+<p>Two parts are open source: <a href="https://github.com/nicholasjstock/gembani">gembani</a>, the program you install on your machine, and <a href="https://github.com/nicholasjstock/paneyard">Paneyard</a>, which runs each agent task in its own session, on its own branch.</p>
+
+<h2 id="one-request-from-asking-to-merged">One request, from asking to merged</h2>
+
+<p>Here is a complete run.</p>
+
+<ol>
+  <li><strong>The request.</strong> I start a “run” from Claude Code with a title and a description of what to make.</li>
+  <li><strong>The make.</strong> An agent, on a machine, receives the task. It works in an isolated copy of the repository (its own branch and directory) and commits its work.</li>
+  <li><strong>The tests.</strong> The machine runs the project’s tests, the ones the repository declares, not ones the agent chose.</li>
+  <li><strong>The proposal.</strong> If everything passes, the change is pushed to a branch and a pull request is opened on GitHub.</li>
+  <li><strong>My yes.</strong> The workflow stops and waits. I read, try the change if needed, then accept or not.</li>
+  <li><strong>The merge.</strong> Only after my yes is the pull request merged.</li>
+  <li><strong>The deploy.</strong> After that, the project’s own deploy takes over, as for any merged change.</li>
+</ol>
+
+<p>The agent can be wrong, and sometimes is. That is why the checks and the human decision sit inside the workflow, not beside it.</p>
+
+<h2 id="two-kinds-of-machine">Two kinds of machine</h2>
+
+<p>Factory distinguishes two roles, which can be held by one computer or two.</p>
+
+<ul>
+  <li><strong>The machine you talk to Claude from.</strong> It is where you phrase the request and follow progress. It does not run the jobs.</li>
+  <li><strong>The machine that runs the jobs.</strong> It runs the agents and the tests. It can be a different computer, a server of your own, for example.</li>
+  <li><strong>One machine doing both.</strong> A single computer can hold both roles, which is the simplest way to start.</li>
+</ul>
+
+<p>In every case, it is the machine that calls Factory, never the other way round: nothing needs to be able to reach into your network.</p>
+
+<h2 id="workflows-live-in-the-repository">Workflows live in the repository</h2>
+
+<p>The path a change follows is not set in a dashboard: it is written in a file in the repository, <code class="language-plaintext highlighter-rouge">factory.yml</code>. It holds the project’s check commands and the workflows that chain them. The default workflow runs the tests. A full one chains make, test, propose, ask, merge.</p>
+
+<p>For a team, that means it decides what runs, in its own repository, through its usual reviews. No hidden configuration at my end or a contractor’s. And the machine only runs commands it reads from that file on the repository’s base branch: the server never sends it the text of a command.</p>
+
+<h2 id="what-factory-is-not">What Factory is not</h2>
+
+<ul>
+  <li><strong>No agent merges on its own.</strong> The usual workflow has a step where it asks. There are workflows that merge without asking, named “dangerous” in the repository, meant only for work the owner expressly chooses to let through. That is not the normal path.</li>
+  <li><strong>Nothing runs on the server.</strong> Factory has a server that holds the state of the work: projects, runs, results. The jobs themselves run on your machines.</li>
+  <li><strong>Credentials stay on each machine.</strong> Code travels through GitHub, with the rights of the person who connected their machine. The agent’s conversation, screen and prompt never leave the machine.</li>
+</ul>
+
+<h2 id="why-i-write-about-it-here">Why I write about it here</h2>
+
+<p>Because what I bring to teams, in a Flash Audit or in Hands On, is looking at how they actually work and putting concrete practices in place. With coding agents, the old good practices are still the good ones: tests, small changes, review, a clear decision about what goes to production. Factory is how I apply them to myself.</p>
+
+<p>If you are wondering where coding agents fit in your team without blurring who is accountable, <a href="https://calendly.com/nick-stock/office-hour">let’s talk in an office hour</a>.</p>
+
+    </div>
+    <div class="oh-actions oh-post-actions">
+      <a href="/fr/blog/factory-en-une-page.html" lang="fr" hreflang="fr">Lire cet article en français</a>
+      <a href="/en/blog/">All articles</a>
+    </div>
+    <div class="oh-note" style="margin-top: 2.5rem;">
+      <p>Want to talk about your team? <a href="https://calendly.com/nick-stock/office-hour">Book a free office hour</a> or write to <a href="mailto:nick@gembani.com">nick@gembani.com</a>.</p>
+    </div>
+  </article>
+</main>
+<footer class="oh-footer">
+  <div class="oh-container oh-footer-inner">
+    
+    <p>Nick Stock <span aria-hidden="true">·</span> CTO &amp; technical leadership <span aria-hidden="true">·</span> Paris</p>
+    
+    <div class="oh-footer-links">
+      
+      <a href="mailto:nick@gembani.com">nick@gembani.com</a>
+      <a href="https://www.linkedin.com/in/nicholasstock/">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="oh-footer-legacy">
+      
+      <a href="/legacy/en/">Archive of the Gembani Consulting site (before liquidation)</a>
+      
+    </p>
+  </div>
+</footer>
+</body>
+</html>
